@@ -1,0 +1,41 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# C++ build files
+build/
+server
+test_queue
+test_concurrency
+*.o
+
+# Environment and secrets
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Compiled executables
+/json_test
+/queue_test
+/taskflow
+/server
+/test_queue
+/test_concurrency
+
+# Generated images
+worker/images/resized_*.jpg

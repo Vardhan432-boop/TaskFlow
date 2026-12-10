@@ -1,0 +1,46 @@
+
+
+services:
+  broker:
+    build:
+      context: .
+      dockerfile: broker/Dockerfile
+    image: taskflow-broker
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    image: taskflow-api
+    ports:
+      - "8000:8000"
+    environment:
+      BROKER_HOST: broker
+      BROKER_PORT: "8080"
+      DB_PATH: /data/taskflow.db
+    volumes:
+      - taskflow-data:/data
+    depends_on:
+      - broker
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: worker/Dockerfile
+    image: taskflow-worker
+    environment:
+      BROKER_HOST: broker
+      BROKER_PORT: "8080"
+      API_HOST: api
+      API_PORT: "8000"
+    depends_on:
+      - broker
+      - api
+    restart: unless-stopped
+
+volumes:
+  taskflow-data:
